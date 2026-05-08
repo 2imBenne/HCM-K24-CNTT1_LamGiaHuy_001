@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <header>Header</header>
+    <div>
+        <div style="display: flex">
+            <div >
+                <input type="text">
+                <button>search</button>
+            </div>
+            <button th:href="@{/form.html}">Add</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Quantity</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody th:each="books">
+            <tr>
+                <td th:text="${book.getId()}"></td>
+                <td th:text="${book.getTitle()}"></td>
+                <td th:text="${book.getAuthor()}"></td>
+                <td th:text="${book.getQuantity()}"></td>
+                <td th:text="${book.getImage()}"></td>
+                <td>
+                    <a th:href="@{/edit}">Sửa</a>
+                    <a th:href="@{/delete}">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <footer>Footer</footer>
+</body>
+</html>
